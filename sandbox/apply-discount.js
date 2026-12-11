@@ -1,4 +1,3 @@
-export function applyDiscount(price, percent) {
-  const discounted = price - price * (percent / 100)
-  return Math.round(discounted * 100) / 100
+export function applyDiscount(pricePaise, percent) {
+  return Math.round(pricePaise * (100 - percent) / 100)
 }
