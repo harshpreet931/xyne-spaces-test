@@ -2,8 +2,6 @@ import { api } from './api'
 import { toast } from './toast'
 
 export async function markAllRead(userId, notifications) {
-  notifications.forEach(async n => {
-    await api.post(`/notifications/${n.id}/read`)
-  })
+  await api.post(`/users/${userId}/notifications/read`, { ids: notifications.map(n => n.id) })
   toast.success('All caught up')
 }
